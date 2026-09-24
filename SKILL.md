@@ -85,6 +85,24 @@ metadata:
 
 ---
 
+## 설치 상태 (2026-09-24 확인)
+
+아래 넷은 이 계정·이 PC 어디에도 원본이 남아있지 않아 **복구 불가**로 확인됐다
+(GitHub 14개 저장소, 로컬 스킬 폴더, claude.ai 스킬·플러그인 카탈로그 전부 확인함).
+이 넷으로 배정하려던 지시는 자동으로 옆 칸의 대체 경로로 돌린다. 재설치하면
+이 노트는 지운다.
+
+| 미설치 스킬 | 원래 역할 | 대체 경로 |
+|---|---|---|
+| `cost-estimate-review` | 비용추계서 도메인 전용 검산 | **삼중검토**로 대체(도메인 검산 없이 일반 수치검산으로 진행한다고 고지) |
+| `grammar-checker` | 맞춤법·띄어쓰기·문법 검사 | 설치된 `korean-spell-check` + Claude 단독 교정 |
+| `style-guide` | 어조·용어·숫자형식 일관성 | Claude 단독 교정(별도 스킬 없이 직접 점검) |
+| `humanizer` | AI 문체 흔적 제거 | 생략(대체 불가) — 유튜브 대본은 문체 다듬기 없이 그대로 출고 |
+
+`hwp`·`rhwp-edit`·`korean-spell-check`는 2026-09-24 백업(`연습장\_skills_export\claude_skills_backup.zip`)에서 복구해 설치했다.
+
+---
+
 ## 1단계 — 업무 분류
 
 **멀티태스크 분해.** 한 지시에 업무가 2개 이상이면 업무별로 분해해 각각 대외비
@@ -95,7 +113,7 @@ metadata:
 |---|---|
 | 이어서 · 끊긴 거 · 아까 하던 거 | **중단 복구** (`references/operations.md` §2) |
 | 오늘 업무 · 굿모닝 · 브리핑 | **오늘 업무 브리핑** (`references/operations.md` §1) |
-| 비용추계서 파일(.hwpx/.hwp/.pdf) + 검토/오류/검산 | `cost-estimate-review` |
+| 비용추계서 파일(.hwpx/.hwp/.pdf) + 검토/오류/검산 | `cost-estimate-review` (미설치 → 삼중검토로 대체, 위 표) |
 | 예산·집행 **표 파일(.csv/.xlsx)** + 집행률·이월·불용·증감·심사쟁점·질의 포인트 | **AI Federation** (아래 §3-A) |
 | 기획·검토·분석·보고서 (스킬명 미지정) | → **2단계 소크라테스 문답** |
 | 쇼츠/N화/편 만들어줘, 스케줄 기동 | → **요일 판정** (아래) |
@@ -190,17 +208,17 @@ Bash 에서는 `"$LOCALAPPDATA/Programs/Python/Python312/python.exe" -m app.main
 
 | 최종 형식 | 후처리 |
 |---|---|
-| 경기도의회 보고서·회의자료 | `grammar-checker` → `style-guide` → `anthropic-skills:gyeonggi-report` (HWPX) |
+| 경기도의회 보고서·회의자료 | (grammar-checker·style-guide 미설치 → Claude 단독 교정) → `anthropic-skills:gyeonggi-report` (HWPX) |
 | 발표 자료 | `anthropic-skills:pptx` 또는 Gamma |
-| 대외 배포 문서 | `grammar-checker` → `style-guide` → `korean-spell-check` 마감 교정 |
-| 유튜브 대본·개인 콘텐츠 | `humanizer` (AI 티 제거) → `grammar-checker` |
+| 대외 배포 문서 | Claude 단독 교정 → `korean-spell-check` 마감 교정 |
+| 유튜브 대본·개인 콘텐츠 | (humanizer 미설치 → 문체 다듬기 생략, 초안 그대로) |
 
 유튜브 산출물에는 도의회 양식 후처리를 연결하지 않는다 (가드레일 1).
 
-**`humanizer`는 공식 문서 출고 체인에 절대 넣지 않는다.** AI 문체를 지우려고
-맞춤법·띄어쓰기 규범을 의도적으로 어기는 스킬이라(예: 의존명사 붙여쓰기), 도의회
-보고서·회의자료·대외 배포 문서에 쓰면 국립국어원 규정 위반 오탈자가 섞여 나간다.
-유튜브 대본 전용.
+**`humanizer`는 (미설치 상태를 벗어나 재설치되더라도) 공식 문서 출고 체인에 절대
+넣지 않는다.** AI 문체를 지우려고 맞춤법·띄어쓰기 규범을 의도적으로 어기는
+스킬이라(예: 의존명사 붙여쓰기), 도의회 보고서·회의자료·대외 배포 문서에 쓰면
+국립국어원 규정 위반 오탈자가 섞여 나간다. 유튜브 대본 전용.
 
 ### 보급 — 출정 전 지참물
 
