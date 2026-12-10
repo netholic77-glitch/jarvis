@@ -13,7 +13,8 @@ description: >
   사헌부(sahunbu)에 배정한다. 어려운 자료를 쉬운 Word 문서로 풀면 유레카(eureka-report),
   발표·설명용 HTML로 바꾸면 정책술사 변환기(policy-presenter)에 배정한다.
   여러 AI 분석 결과를 확인된 것만 추려 완성본으로 만들면 opus-curated-report, 완성 보고서의 최종 점검만 따로 맡기면
-  opus-final-review, 골프장 코스 필승전략은 골프 전략(golf-strategy)에 배정한다. 대외비 판정을 가장 먼저 하고,
+  opus-final-review, 골프장 코스 필승전략은 골프 전략(golf-strategy)에 배정한다. 자주 쓰는 스킬을
+  실행 기록을 근거로 고치는 일("하네스 정비", "스킬 고쳐줘")은 Harness² 절차(references/harness2.md)로 맡는다. 대외비 판정을 가장 먼저 하고,
   외부 AI로 자료가 나가는 스킬은 그 판정을 통과해야만 호출한다. 그 밖에 오늘 업무
   브리핑, 끊긴 작업 재개(이어서 해줘), 강도 선택(라이트·정식·울트라), 산출물
   출고 체인(경기도 HWPX 변환·맞춤법 교정)까지 지휘한다. 사용자가 스킬 이름을
@@ -194,6 +195,7 @@ Claude 단독(서브에이전트 없이) 처리할 때는 현재 세션 모델�
 | 경기도의회 보고서·회의자료 양식으로 작성 | `anthropic-skills:gyeonggi-report` |
 | "훈민정음" · 한글 문서 정렬·줄간격·자간·단어 잘림 최종 정리 | `hunminjeongeum` |
 | HWP/HWPX 변환·비교 | `hwp` (편집이면 `rhwp-edit`) |
+| "OO 스킬 고쳐줘" · "하네스 정비" · "스킬 자가개선" · "하네스²" (실행 기록 1건 이상 있음) | **하네스 정비** (`references/harness2.md` — 제안→시험→합치기→교훈. 원본 스킬 무수정, 사본으로 출고) |
 | 그 외 단건 조회 (날씨·법령·통계·주가 등) | 해당 K-스킬 직접 |
 
 ### 요일 판정 (유튜브)
@@ -250,6 +252,7 @@ Claude 단독(서브에이전트 없이) 처리할 때는 현재 세션 모델�
 | 어려운 자료를 고등학생도 이해할 문장으로 풀어쓴 Word 문서 | **유레카** `anthropic-skills:eureka-report` (외부 전송 없음) | 10~30분 |
 | 어려운 자료를 듣는 사람 머릿속에 그림이 그려지는 발표·설명 HTML로 | **정책술사 변환기** `anthropic-skills:policy-presenter` (외부 전송 없음) | 10~30분 |
 | 정책 주제·이슈 → 현황·이슈·시사점 1장 브리프 (문서 첨부 없음, 웹검색 단독) | **데일리 정책 브리프** `daily-policy-brief` | 5~10분 |
+| 자주 쓰는 스킬이 같은 데서 반복해 미끄러짐 → 실행 기록을 근거로 스킬 자체를 고침 | **하네스 정비** (`references/harness2.md`). 기록에 대외비가 있으면 라이트(외부 전송 없음) | 1~2시간 (과제 1건 × 4회 실행) |
 | 마감 30분 이내 | Claude 단독 (+ `korean-spell-check`) | 5~15분 |
 
 경계가 애매한 사례와 판정 근거는 `references/routing-matrix.md` 참조.
@@ -423,3 +426,5 @@ Bash 에서는 `"$LOCALAPPDATA/Programs/Python/Python312/python.exe" -m app.main
 
 - `references/routing-matrix.md` — 배정 판정 근거, 경계 사례, 워커 모델 확장 메모
 - `references/operations.md` — 브리핑·중단 복구 절차, 보급 표준 문구, 반출 대장 요령
+- `references/harness2.md` — 하네스 정비(Harness² 원리): 8칸 매핑, 제안→시험→합치기→교훈 절차, 교훈집 운용, 한계
+- `vendor/harness2/` — Harness² 원본 코드(google-research, Apache 2.0, 그림·테스트 제외). Linux/WSL 전용, 출처는 `UPSTREAM.md`
